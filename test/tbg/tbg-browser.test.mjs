@@ -39,9 +39,6 @@ test("TBUG launches, steps and resumes in the Viewer", { timeout: 90_000 }, asyn
   const entry = () => page.waitForFunction(() => /PC[ >]0100|0100>/.test(document.getElementById("lcd").textContent), null, { timeout: 15000 });
   await page.waitForFunction(() => globalThis.tecos?.screen().some((line) => /^A:?[A-Z]*>\s*$/.test(line)), null, { timeout: 12000 });
   await page.click("#tms");
-  // Release the shell before allocating the resident debugger.
-  await page.keyboard.type("unload\n");
-  await prompt();
   await page.keyboard.type("tas step\n", { delay: 80 });
   await page.waitForFunction(() => {
     const lines = globalThis.tecos.screen().filter((line) => line.trim());

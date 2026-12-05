@@ -39,8 +39,6 @@ test("TBUG's Code, stepping and help keys work on the standard card", { timeout:
   };
   await page.waitForFunction(() => globalThis.tecos?.screen().some((l) => /^A:?[A-Z]*>\s*$/.test(l)), null, { timeout: 15000 });
   await page.click("#tms");
-  await page.keyboard.type("unload\n");
-  await prompt();
   await page.keyboard.type("tbug over\n", { delay: 80 });
   await entry(); // The first stop.
   await page.locator("#lcd").click();

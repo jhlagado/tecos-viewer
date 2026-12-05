@@ -32,8 +32,6 @@ async function stopped(t) {
   const prompt = () => page.waitForFunction(() => /^A(:[A-Z0-9]+)?>\s*$/.test(globalThis.tecos?.screen().filter((l) => l.trim()).at(-1) ?? ""), null, { timeout: 15000 });
   await page.waitForFunction(() => globalThis.tecos?.screen().some((l) => /^A:?[A-Z]*>\s*$/.test(l)), null, { timeout: 15000 });
   await page.click("#tms");
-  await page.keyboard.type("unload\n");
-  await prompt();
   await page.keyboard.type("tbug nops\n", { delay: 80 });
   await page.waitForFunction(() => document.getElementById("lcd").textContent.includes("TBUG Tab Fn+1 Help"), null, { timeout: 15000 });
   await page.waitForTimeout(1500); // The hint goes.

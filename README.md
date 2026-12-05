@@ -236,8 +236,7 @@ the native storage transaction completes.
 ## TBUG, the LCD debugger
 
 The page's card carries TBUG.SVC and TBUG.HLP on every A: volume. At the
-prompt, type `unload`, then `tbug name` for a COM on the card, such as
-`tbug step`; from B:, `tbug step` still finds A:TBUG.SVC. TBUG's first
+prompt, type `tbug name` for a COM on the card, such as `tbug step`; from B:, `tbug step` still finds A:TBUG.SVC. TBUG's first
 stop opens in Code. Keys typed anywhere on the page but the serial pane, the
 phone keyboard and the page's controls go to the matrix with their Shift or
 Ctrl, whichever display was clicked, and F1 to F10 go as Fn with a digit (F10
